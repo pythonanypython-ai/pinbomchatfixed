@@ -985,7 +985,8 @@ fun ChatConversationScreen(
                 )
             }
 
-            AnimatedVisibility(
+            /* Top-level AnimatedVisibility: inside BoxScope, not ColumnScope. */
+            androidx.compose.animation.AnimatedVisibility(
                 visible = !atBottom && visibleMessages.isNotEmpty() && searchQuery.isBlank(),
                 enter = if (reduce) EnterTransition.None else fadeIn(tween(120)) + scaleIn(initialScale = 0.8f),
                 exit = if (reduce) ExitTransition.None else fadeOut(tween(90)) + scaleOut(targetScale = 0.8f),
@@ -1019,7 +1020,8 @@ fun ChatConversationScreen(
                 }
             }
 
-            AnimatedVisibility(
+            /* Top-level AnimatedVisibility: inside BoxScope, not ColumnScope. */
+            androidx.compose.animation.AnimatedVisibility(
                 visible = showFloatingDay && floatingDay != null && searchQuery.isBlank() && !atBottom,
                 enter = if (reduce) EnterTransition.None else fadeIn(tween(120)),
                 exit = if (reduce) ExitTransition.None else fadeOut(tween(220)),
